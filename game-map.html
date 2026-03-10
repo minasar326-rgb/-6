@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🗺️ خريطة المغامرة - Bible Quest</title>
+    <link rel="stylesheet" href="/css/game.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+    <div class="stars"></div>
+    <div class="fog"></div>
+
+    <!-- Header -->
+    <header class="game-header">
+        <nav class="game-nav">
+            <a href="/" class="game-logo">
+                <div class="game-logo-icon">✝️</div>
+                <span class="game-logo-text">Bible <span>Quest</span></span>
+            </a>
+            <ul class="game-nav-links">
+                <li><a href="/dashboard.html" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a></li>
+                <li><a href="/game-map.html" class="active" data-ar="الخريطة" data-en="Map">الخريطة</a></li>
+                <li><a href="/achievements.html" data-ar="الإنجازات" data-en="Achievements">الإنجازات</a></li>
+                <li><a href="/store.html" data-ar="المتجر" data-en="Store">المتجر</a></li>
+                <li><a href="/leaderboard.html" data-ar="الترتيب" data-en="Leaderboard">الترتيب</a></li>
+            </ul>
+            <div class="game-nav-actions">
+                <div class="user-stats">
+                    <div class="stat-badge points">
+                        <i class="fas fa-star"></i>
+                        <span id="userPoints">0</span>
+                    </div>
+                    <div class="stat-badge hearts">
+                        <i class="fas fa-heart"></i>
+                        <span id="userHearts">3</span>
+                    </div>
+                </div>
+                <div class="user-menu">
+                    <div class="user-avatar" id="userAvatar">?</div>
+                </div>
+                <button class="lang-switch" onclick="toggleLanguage()">EN</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Game Map -->
+    <div class="game-map-container">
+        <div class="map-header">
+            <h1 class="map-title"><span>🗺️</span> <span data-ar="اختر وجهتك" data-en="Choose Your Destination">اختر وجهتك</span></h1>
+            <p class="map-subtitle" data-ar="استكشف عوالم الكتاب المقدس وأكمل المراحل لكسب النقاط" data-en="Explore the worlds of the Bible and complete stages to earn points">استكشف عوالم الكتاب المقدس وأكمل المراحل لكسب النقاط</p>
+        </div>
+
+        <!-- World Map -->
+        <div class="world-map" id="worldMap">
+            <!-- Regions will be loaded dynamically -->
+            <div class="map-region" style="--region-color: #4ade80">
+                <div class="region-icon">🌳</div>
+                <h3 class="region-name">Garden of Eden</h3>
+                <p class="region-description">قصة الخلق والبشر الأولين</p>
+                <div class="region-stages">
+                    <div class="stage-dot completed">1</div>
+                    <div class="stage-dot completed">2</div>
+                    <div class="stage-dot current">3</div>
+                </div>
+                <div class="region-progress">
+                    <div class="progress-text">
+                        <span>2/3</span>
+                        <span>67%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 67%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-region" style="--region-color: #3b82f6">
+                <div class="region-icon">🚢</div>
+                <h3 class="region-name">Noah's Ark</h3>
+                <p class="region-description">الطوفان وبناء الفلك</p>
+                <div class="region-stages">
+                    <div class="stage-dot">1</div>
+                    <div class="stage-dot">2</div>
+                    <div class="stage-dot">3</div>
+                </div>
+                <div class="region-progress">
+                    <div class="progress-text">
+                        <span>0/3</span>
+                        <span>0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-region" style="--region-color: #06b6d4">
+                <div class="region-icon">🌊</div>
+                <h3 class="region-name">Red Sea</h3>
+                <p class="region-description">موسى يقود بني إسرائيل من مصر</p>
+                <div class="region-stages">
+                    <div class="stage-dot">1</div>
+                    <div class="stage-dot">2</div>
+                </div>
+                <div class="region-progress">
+                    <div class="progress-text">
+                        <span>0/2</span>
+                        <span>0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-region" style="--region-color: #f59e0b">
+                <div class="region-icon">🏹</div>
+                <h3 class="region-name">David vs Goliath</h3>
+                <p class="region-description">إيمان راعي صغير</p>
+                <div class="region-stages">
+                    <div class="stage-dot">1</div>
+                    <div class="stage-dot">2</div>
+                </div>
+                <div class="region-progress">
+                    <div class="progress-text">
+                        <span>0/2</span>
+                        <span>0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-region locked" style="--region-color: #fbbf24">
+                <div class="region-icon">⭐</div>
+                <h3 class="region-name">Bethlehem</h3>
+                <p class="region-description">ميلاد المسيح يسوع</p>
+                <div class="region-stages">
+                    <div class="stage-dot">🔒</div>
+                    <div class="stage-dot">🔒</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/game.js"></script>
+    <script>
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async () => {
+            const lang = getLanguage();
+            setLanguage(lang);
+            
+            if (checkAuth()) {
+                // Load user data
+                const user = GameState.user;
+                document.getElementById('userAvatar').textContent = user.name ? user.name.charAt(0).toUpperCase() : '?';
+                document.getElementById('userPoints').textContent = user.points || 0;
+                document.getElementById('userHearts').textContent = user.hearts || 3;
+                
+                // Load stages
+                await loadStages();
+            } else {
+                window.location.href = '/login.html';
+            }
+        });
+
+        // Map region click handler
+        document.querySelectorAll('.map-region').forEach(region => {
+            region.addEventListener('click', function() {
+                if (this.classList.contains('locked')) {
+                    showAlert('info', getLanguage() === 'ar' ? 'أكمل المرحلة السابقة لفتح هذه المنطقة' : 'Complete the previous stage to unlock this area');
+                    return;
+                }
+                
+                const regionName = this.querySelector('.region-name').textContent;
+                const stageId = Array.from(document.querySelectorAll('.map-region')).indexOf(this) + 1;
+                
+                // Find the current uncompleted stage
+                const stageDots = this.querySelectorAll('.stage-dot:not(.completed)');
+                if (stageDots.length > 0) {
+                    window.location.href = `/adventure.html?region=${stageId}`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
